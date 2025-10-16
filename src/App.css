@@ -47,28 +47,39 @@ body,
   margin: 10px 0;
 }
 
-/* Header */
 header {
   position: sticky;
   top: 0;
   left: 0;
   right: 0;
   width: 100%;
-  z-index: 10;
-  backdrop-filter: saturate(150%) blur(10px);
+  z-index: 10;;
   background: rgba(0, 0, 0, 0.85);
   border-bottom: 1px solid var(--border);
   max-width: 640px;
   margin: 0 auto;
   padding: 16px;
+  display: flex;
+  justify-content:space-between;
+  
 }
 
-header .container {
+header div{
+  display: flex;             
+  align-items: center;       
+  gap: 5px;                
+  justify-content: flex-start;  
+  white-space: nowrap;
+  font-size: 12px;
+  /* color: var(--muted); */
+}
+
+/* header .container {
   padding: 12px 16px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-}
+} */
 
 h1 {
   font-weight: 700;
@@ -105,7 +116,7 @@ section {
   padding: 16px;
 }
 
-section label {
+label {
   display: block;
   font-size: 12px;
   color: var(--muted);
@@ -129,10 +140,48 @@ input {
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
 }
 
-.list {
+.record-list {
   display: grid;
   gap: 10px;
   grid-template-columns: 1fr;
+}
+
+.record-item{
+  display: flex;
+  padding: 5px;
+  align-items: center;
+  border-top: 1px dotted var(--border);
+}
+
+.record-item:first-child{
+ border-top: none;
+}
+
+/* .record-item span:nth-child(5) {
+  background-color: var(--border);
+  border-radius: 10px;
+  text-align: center;
+}
+
+label.record-item span:nth-child(5) {
+  background: none;
+  border: none;
+} */
+
+.record-item button{
+  margin-left:10px;
+}
+
+.record-item div{
+  /* width: 10%; */
+  /* text-align: center; */
+  flex: 1;
+}
+
+.record-item div:first-child{
+  /* width:25%; */
+  flex: 0 0 25%; 
+  text-align: left; 
 }
 
 button {
@@ -151,7 +200,7 @@ button {
 
 button:hover {
    border: 1px solid coral;
-  }
+}
 
 .list {
   display: grid;
@@ -176,7 +225,7 @@ button:hover {
 
 /* Responsive */
 @media (min-width: 640px) {
-  .list {
+  .record-list {
     grid-template-columns: repeat(4, 1fr);
     align-items: end;
   }
