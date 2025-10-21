@@ -101,7 +101,7 @@ main {
   display: grid;
   gap: 16px;
   overflow-y: auto;
-  max-height: 80vh;
+  /* max-height: 80vh; */
   width: 100%;
   max-width: 640px;
   margin: 0 auto;
@@ -114,6 +114,13 @@ section {
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 16px;
+}
+
+section:first-of-type{
+ position: sticky;
+ top: 0;
+  background: #111; 
+  z-index: 10;    
 }
 
 label {
